@@ -51,7 +51,7 @@ public class WebTests {
         homePage.open();
         homePage.search("Java programming language");
         try {
-            Thread.sleep(2000); // даём Wikipedia догрузиться
+            Thread.sleep(2000);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }

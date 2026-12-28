@@ -3,6 +3,9 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 public class WebHomePage {
     private WebDriver driver;
@@ -20,9 +23,9 @@ public class WebHomePage {
     }
 
     public void search(String query) {
-        // Каждый раз ищем заново — не держим ссылку в переменной
-        driver.findElement(searchInput).sendKeys(query);
-        driver.findElement(searchInput).sendKeys(Keys.ENTER);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(searchInput));
+        driver.findElement(searchInput).sendKeys(query, Keys.ENTER);
     }
 
     public boolean isLogoDisplayed() {
